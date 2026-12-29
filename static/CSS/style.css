@@ -1240,15 +1240,23 @@ pre code {
 /* ==================== Print: just the words please ==================== */
 /* long interest chips on a phone: smaller, left aligned and not so pill-shaped, so the ones that still wrap don't look like blobs */
 @media (max-width: 576px) {
+	/* one chip per row, same left edge. letting some of them pair up looked random (two fit on a 390 phone, none on a 360 one) */
+	.hero .btn-ul {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.45rem;
+	}
 	.hero .btn-ul .button4 {
-		font-size: 0.85rem;
-		padding: 0.2rem 0.75rem;
+		font-size: 0.8rem;
+		padding: 0.22rem 0.65rem;
 		border-radius: 14px;
 		text-align: left;
 		line-height: 1.4;
+		margin: 0;
 	}
 	.hero .btn-ul li {
-		margin-bottom: 0.5rem;
+		margin: 0;
 	}
 	/* on a phone the title wraps over 3 lines and the pill ends up floating at the tail, so it gets its own line under the title */
 	.papertag {
