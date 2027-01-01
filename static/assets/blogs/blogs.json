@@ -1,5 +1,15 @@
 [
   {
+    "title": "Gradients Aren't Dead, They're Just Slow: Subnormal Floats in Deep Learning",
+    "description": "Gradients that are almost zero but not quite can make the backward pass around 100x slower. What subnormal floats are, how to catch them (demonstrated in TensedNet), and the fix that comes with a catch.",
+    "id": "subnormal-gradients",
+    "info": {
+        "date": "January 2, 2027",
+        "readtime": "11 min read",
+        "tags": ["C++", "Floating-Point", "Performance", "TensedNet"]
+    }
+  },
+  {
     "title": "My Tensors Never Died: Hunting a shared_ptr Cycle in TensedNet",
     "description": "A lambda that captured its own output leaked my whole autograd graph. How I caught the shared_ptr cycle with a weak_ptr spy and LeakSanitizer.",
     "id": "shared-ptr-leak",

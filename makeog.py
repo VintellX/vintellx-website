@@ -81,11 +81,12 @@ def home():
 def post(blog):
     img, d = paper()
     d.text((70 * K, 60 * K), 'VintellX', font=font(700, 36), fill=PEN)
-    # shrink the title until it fits in 4 lines, long titles exist
+    # shrink the title until it fits in 4 lines, long titles exist. and the last line must end above 455 or it sits on the date (the subnormal post did)
     for size in range(82, 44, -4):
         f = font(800, size)
         lines = wrap(d, blog['title'], f, 1060)
-        if len(lines) <= 4:
+        box = d.multiline_textbbox((70 * K, 130 * K), '\n'.join(lines), font=f, spacing=int(size * 0.12) * K)
+        if len(lines) <= 4 and box[3] <= 455 * K:
             break
     d.multiline_text((70 * K, 130 * K), '\n'.join(lines), font=f, fill=INK, spacing=int(size * 0.12) * K)
     info = f"{blog['info']['date']}  -  {blog['info']['readtime']}"
