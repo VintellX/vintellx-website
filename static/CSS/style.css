@@ -680,6 +680,25 @@ code {
     font-size: 0.9rem;
     overflow-wrap: anywhere;  /* std::shared_ptr<TensorImpl>::something_very_long should wrap, not push the page sideways */
 }
+.kao {
+	font-family: system-ui, 'Segoe UI Symbol', 'Segoe UI', 'Noto Sans', 'DejaVu Sans', 'Arial Unicode MS', sans-serif;
+	white-space: nowrap;
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+.kao .eye {
+	position: relative;
+	display: inline-block;
+	line-height: 1;
+}
+.kao .brow {
+	position: absolute;
+	left: 50%;
+	top: -0.12em;
+	transform: translateX(-50%);
+	font-size: 0.85em;
+	line-height: 1;
+}
 /* code inside a block is not "inline code", it doesn't get the little grey pill */
 pre code {
     background: none;

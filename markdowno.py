@@ -85,7 +85,12 @@ def sizedimg(m):
     dims = f' width="{size[0]}" height="{size[1]}"' if size else ''
     return tag[:-1].rstrip('/ ') + f'{dims} loading="lazy" decoding="async">'
 
+KAO = '(\u2022\u0300\u1d17\u2022\u0301)\u0648'
+KAOHTML = ('<span class="kao" role="img" aria-label="happy face with a raised fist">(<span class="eye">\u2022<span class="brow">\u02cb</span></span>'
+           '\u1d17<span class="eye">\u2022<span class="brow">\u02ca</span></span>)\u0648</span>')
+
 def prettify(body):
+    body = body.replace('<code>' + KAO + '</code>', KAOHTML).replace(KAO, KAOHTML)
     # old posts and new posts both end up here, so they look the same
     body = CODEO.sub(codebox, body)
     # tables and wide stuff would otherwise break the layout on phones
